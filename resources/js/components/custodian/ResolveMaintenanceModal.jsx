@@ -13,8 +13,8 @@ export default function ResolveMaintenanceModal({
     if (!item) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
-            <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in">
+            <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6">
                 <div className="flex justify-between items-start mb-4">
                     <div>
                         <div className="flex items-center gap-2">
@@ -58,22 +58,22 @@ export default function ResolveMaintenanceModal({
                             value={repairNotes}
                             onChange={(e) => setRepairNotes(e.target.value)}
                             placeholder="Describe repair work and functional verification..."
-                            className="w-full px-3 py-2 rounded-xl text-xs flat-input"
+                            className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                         />
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={actionLoading}
-                            className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
+                            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
                         >
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             {actionLoading ? 'Restoring...' : 'Confirm Repaired & Restore'}

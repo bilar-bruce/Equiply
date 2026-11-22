@@ -101,11 +101,11 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold"></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in duration-200">
+            <div className="relative w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold shrink-0"></div>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain">
                     {/* Header */}
                     <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-3">
@@ -203,7 +203,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                         placeholder="e.g. 2024300616"
                                         value={idNumber}
                                         onChange={(e) => setIdNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-xs font-mono flat-input"
+                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs font-mono flat-input"
                                     />
                                 </div>
                                 <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
@@ -224,7 +224,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                         placeholder="e.g. Juan Dela Cruz"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
-                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-xs flat-input"
+                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                                     />
                                 </div>
                             </div>
@@ -243,7 +243,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                             placeholder="juan.dc@campus.edu"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            className="w-full pl-9 pr-3 py-2 rounded-xl text-xs flat-input"
+                                            className="w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                                         />
                                     </div>
                                 </div>
@@ -260,7 +260,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                             placeholder="+63 9XX XXX XXXX"
                                             value={contactNumber}
                                             onChange={(e) => setContactNumber(e.target.value)}
-                                            className="w-full pl-9 pr-3 py-2 rounded-xl text-xs flat-input"
+                                            className="w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                                         />
                                     </div>
                                 </div>
@@ -272,7 +272,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                         Account Role
                                     </label>
-                                    <div className="grid grid-cols-3 gap-2">
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                         {[
                                             { id: 'student', label: 'Student' },
                                             { id: 'custodian', label: 'Custodian' },
@@ -326,7 +326,7 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                                         placeholder={`Default: USTP@${idNumber || '2024######'}`}
                                         value={customPassword}
                                         onChange={(e) => setCustomPassword(e.target.value)}
-                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-xs font-mono flat-input"
+                                        className="w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs font-mono flat-input"
                                     />
                                 </div>
                                 <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block">
@@ -335,18 +335,18 @@ export default function EnrollStudentModal({ isOpen, onClose, onSuccess, mode = 
                             </div>
 
                             {/* Actions */}
-                            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                            <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={handleClose}
-                                    className="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                                    className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={submitting}
-                                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                                    className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                                 >
                                     <UserPlus className="w-4 h-4 text-ustp-gold" />
                                     {submitting ? 'Provisioning Account...' : 'Enroll Account'}

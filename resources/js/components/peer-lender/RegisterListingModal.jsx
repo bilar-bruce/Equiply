@@ -20,9 +20,10 @@ export default function RegisterListingModal({
     if (!open) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
-                <div className="flex items-start justify-between mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in duration-200">
+            <div className="relative w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain">
+                    <div className="flex items-start justify-between gap-3 mb-4">
                     <div>
                         <h3 className="text-base font-bold text-slate-900 dark:text-white font-['Outfit']">
                             Register Equipment for Facility Intake
@@ -51,11 +52,11 @@ export default function RegisterListingModal({
                             placeholder="e.g. Raspberry Pi 4 Model B (4GB RAM) with Sensor Kit"
                             value={itemName}
                             onChange={(e) => setItemName(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl text-xs flat-input"
+                            className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                         />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                 Category <span className="text-rose-500">*</span>
@@ -63,7 +64,7 @@ export default function RegisterListingModal({
                             <select
                                 value={category}
                                 onChange={(e) => setCategory(e.target.value)}
-                                className="w-full px-3 py-2 rounded-xl text-xs flat-input"
+                                className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                             >
                                 <option value="Electronics">Electronics</option>
                                 <option value="Computation">Computation</option>
@@ -84,7 +85,7 @@ export default function RegisterListingModal({
                                 placeholder="30.00"
                                 value={rentalRate}
                                 onChange={(e) => setRentalRate(e.target.value)}
-                                className="w-full px-3 py-2 rounded-xl text-xs font-mono flat-input"
+                                className="w-full px-3 py-2 rounded-xl text-base sm:text-xs font-mono flat-input"
                             />
                         </div>
                     </div>
@@ -114,28 +115,29 @@ export default function RegisterListingModal({
                             placeholder="Include accessories, condition details, or power specifications..."
                             value={specNotes}
                             onChange={(e) => setSpecNotes(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl text-xs flat-input"
+                            className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                         />
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                         >
                             <Plus className="w-4 h-4 text-ustp-gold" />
                             <span>{submitting ? 'Registering...' : 'Register for Desk Intake'}</span>
                         </button>
                     </div>
                 </form>
+                </div>
             </div>
         </div>
     );

@@ -72,15 +72,15 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold"></div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in duration-200">
+            <div className="relative w-full max-w-lg max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold shrink-0"></div>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain">
                     {/* Header */}
-                    <div className="flex items-start justify-between mb-4">
-                        <div>
-                            <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
                                     {item.item_code}
                                 </span>
@@ -148,7 +148,7 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                                 required
                                 value={dueTime}
                                 onChange={(e) => setDueTime(e.target.value)}
-                                className="w-full px-3 py-2 rounded-xl text-xs font-mono flat-input"
+                                className="w-full px-3 py-2 rounded-xl text-base sm:text-xs font-mono flat-input"
                             />
                         </div>
 
@@ -157,7 +157,7 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                 Collateral Declaration <span className="text-rose-500">*</span>
                             </label>
-                            <div className="grid grid-cols-2 gap-2 mb-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
                                 <button
                                     type="button"
                                     onClick={() => setCollateralType('Academic Clearance Hold')}
@@ -207,7 +207,7 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                                         required
                                         value={cashAmount}
                                         onChange={(e) => setCashAmount(e.target.value)}
-                                        className="w-full px-3 py-2 rounded-xl text-xs font-mono flat-input"
+                                        className="w-full px-3 py-2 rounded-xl text-base sm:text-xs font-mono flat-input"
                                         placeholder="Deposit amount in Peso..."
                                     />
                                 </div>
@@ -223,7 +223,7 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                                 type="text"
                                 value={conditionOut}
                                 onChange={(e) => setConditionOut(e.target.value)}
-                                className="w-full px-3 py-2 rounded-xl text-xs flat-input"
+                                className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input"
                             />
                         </div>
 
@@ -252,11 +252,11 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                         </div>
 
                         {/* Submit Button */}
-                        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 sm:gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
+                                className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors"
                             >
                                 Cancel
                             </button>
@@ -264,7 +264,7 @@ export default function ReservationModal({ item, onClose, onSuccess }) {
                             <button
                                 type="submit"
                                 disabled={submitting}
-                                className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors disabled:opacity-50"
+                                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors disabled:opacity-50"
                             >
                                 <CalendarCheck className="w-4 h-4 text-ustp-gold" />
                                 {submitting ? 'Confirming Reservation...' : 'Confirm Equipment Reservation'}

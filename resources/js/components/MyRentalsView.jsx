@@ -265,14 +265,14 @@ export default function MyRentalsView({ onRefreshTrigger, onNavigateToLogin, onO
                                     </div>
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-2 self-end md:self-center">
+                                <div className="flex flex-wrap items-center gap-2 self-stretch md:self-center">
                                     {(isPending || isActive) && (
                                         <button
                                             type="button"
                                             onClick={() => setPickupPassData({ rental, remainingMins })}
-                                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-ustp-navy hover:bg-ustp-navy/90 text-white dark:bg-ustp-gold dark:hover:bg-amber-400 dark:text-ustp-navy shadow-xs transition-all"
+                                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 md:py-1.5 rounded-lg text-xs font-bold bg-ustp-navy hover:bg-ustp-navy/90 text-white dark:bg-ustp-gold dark:hover:bg-amber-400 dark:text-ustp-navy shadow-xs transition-all"
                                         >
-                                            <QrCode className="w-3.5 h-3.5" />
+                                            <QrCode className="w-3.5 h-3.5 shrink-0" />
                                             Show Desk Pickup Pass
                                         </button>
                                     )}
@@ -281,9 +281,9 @@ export default function MyRentalsView({ onRefreshTrigger, onNavigateToLogin, onO
                                         <button
                                             disabled={cancellingId === (rental.id || rental._id)}
                                             onClick={() => handleCancel(rental.id || rental._id)}
-                                            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-700 dark:text-rose-300 hover:text-white bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 border border-rose-200 dark:border-rose-500/20 transition-all"
+                                            className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-2 md:py-1.5 rounded-lg text-xs font-medium text-rose-700 dark:text-rose-300 hover:text-white bg-rose-50 hover:bg-rose-600 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 border border-rose-200 dark:border-rose-500/20 transition-all"
                                         >
-                                            <XCircle className="w-3.5 h-3.5" />
+                                            <XCircle className="w-3.5 h-3.5 shrink-0" />
                                             {cancellingId === (rental.id || rental._id) ? 'Cancelling...' : 'Cancel Reservation'}
                                         </button>
                                     )}

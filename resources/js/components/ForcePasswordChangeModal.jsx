@@ -57,10 +57,10 @@ export default function ForcePasswordChangeModal({ isOpen = true, onSuccess }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="relative w-full max-w-md rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in duration-200">
+            <div className="relative w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
                 {/* USTP Branded Header Banner */}
-                <div className="bg-ustp-navy dark:bg-[#1B1642] px-6 py-5 border-b border-ustp-gold/30 flex items-center gap-3.5">
+                <div className="bg-ustp-navy dark:bg-[#1B1642] px-6 py-5 border-b border-ustp-gold/30 flex items-center gap-3.5 shrink-0">
                     <div className="w-11 h-11 rounded-xl bg-amber-500/15 border border-ustp-gold/40 text-ustp-gold flex items-center justify-center shrink-0">
                         <KeyRound className="w-5 h-5" />
                     </div>
@@ -71,7 +71,7 @@ export default function ForcePasswordChangeModal({ isOpen = true, onSuccess }) {
                     </div>
                 </div>
 
-                <div className="p-6 space-y-4">
+                <div className="p-5 sm:p-6 space-y-4 overflow-y-auto overscroll-contain">
                     <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                         Welcome, <span className="font-bold text-ustp-navy dark:text-ustp-gold">{user?.name || 'Student'}</span> ({user?.id_number}). Because your account was provisioned at the Campus Facility Desk with a temporary password, you must set a personal password before reserving equipment.
                     </div>
@@ -95,7 +95,7 @@ export default function ForcePasswordChangeModal({ isOpen = true, onSuccess }) {
                                     placeholder="e.g. USTP@2024300616"
                                     value={currentPassword}
                                     onChange={(e) => setCurrentPassword(e.target.value)}
-                                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl text-xs font-mono flat-input"
+                                    className="w-full px-3.5 py-2.5 pr-10 rounded-xl text-base sm:text-xs font-mono flat-input"
                                 />
                                 <button
                                     type="button"
@@ -119,7 +119,7 @@ export default function ForcePasswordChangeModal({ isOpen = true, onSuccess }) {
                                 placeholder="Minimum 8 characters"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono flat-input"
+                                className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-mono flat-input"
                             />
                         </div>
 
@@ -134,7 +134,7 @@ export default function ForcePasswordChangeModal({ isOpen = true, onSuccess }) {
                                 placeholder="Re-enter new password"
                                 value={passwordConfirmation}
                                 onChange={(e) => setPasswordConfirmation(e.target.value)}
-                                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono flat-input"
+                                className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-mono flat-input"
                             />
                         </div>
 

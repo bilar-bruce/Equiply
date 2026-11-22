@@ -170,7 +170,7 @@ export default function AdminUsersView() {
             {/* Toast Feedback */}
             {toastMessage && (
                 <div
-                    className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold animate-in slide-in-from-bottom-5 ${
+                    className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-sm z-50 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold animate-in slide-in-from-bottom-5 ${
                         toastMessage.isError
                             ? 'bg-rose-600 text-white'
                             : 'bg-white dark:bg-slate-900 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
@@ -181,23 +181,23 @@ export default function AdminUsersView() {
                     ) : (
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                     )}
-                    <span>{toastMessage.text}</span>
+                    <span className="break-words">{toastMessage.text}</span>
                 </div>
             )}
 
             {/* Header Banner */}
-            <div className="p-6 rounded-2xl flat-panel">
+            <div className="p-4 sm:p-6 rounded-2xl flat-panel">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center shrink-0">
-                            <Users className="w-6 h-6" />
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center shrink-0">
+                            <Users className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-xl sm:text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
                                     Campus Account Management
                                 </h1>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
                                     ADMINISTRATION
                                 </span>
                             </div>
@@ -207,11 +207,12 @@ export default function AdminUsersView() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                         <button
                             onClick={fetchUsers}
-                            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
+                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs shrink-0"
                             title="Refresh account list"
+                            aria-label="Refresh account list"
                         >
                             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                             <span className="hidden sm:inline">Refresh</span>
@@ -219,10 +220,10 @@ export default function AdminUsersView() {
 
                         <button
                             onClick={() => setEnrollModalOpen(true)}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                         >
-                            <UserPlus className="w-4 h-4 text-ustp-gold" />
-                            <span>+ Enroll Campus Account</span>
+                            <UserPlus className="w-4 h-4 text-ustp-gold shrink-0" />
+                            <span>Enroll Campus Account</span>
                         </button>
                     </div>
                 </div>
@@ -291,14 +292,14 @@ export default function AdminUsersView() {
                         placeholder="Search name, 10-digit ID (2024...), or email..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs flat-input"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl text-base sm:text-xs flat-input"
                     />
                 </div>
 
                 {/* Filter Badges */}
                 <div className="flex flex-wrap items-center gap-2">
                     {/* Role Filter */}
-                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+                    <div className="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
                         {[
                             { id: 'all', label: 'All Roles' },
                             { id: 'student', label: 'Students' },
@@ -320,7 +321,7 @@ export default function AdminUsersView() {
                     </div>
 
                     {/* Status Filter */}
-                    <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+                    <div className="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
                         {[
                             { id: 'all', label: 'All Status' },
                             { id: 'active', label: 'Active' },
@@ -369,8 +370,130 @@ export default function AdminUsersView() {
                         <p className="mt-1">Try adjusting the search query or role/status filters.</p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-xs">
+                    <>
+                        {/* Mobile Stacked Cards (< md): Zero horizontal scrolling */}
+                        <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800/70">
+                            {users.map((account) => {
+                                const accountId = account.id || account._id;
+                                const isSelf = String(accountId) === String(currentUser?._id || currentUser?.id);
+                                const isSuspended = account.status === 'suspended';
+                                const isP2P = !!account.is_peer_lender;
+
+                                return (
+                                    <div
+                                        key={accountId}
+                                        className={`p-4 space-y-3 text-xs ${
+                                            isSuspended ? 'bg-rose-50/30 dark:bg-rose-950/10' : ''
+                                        }`}
+                                    >
+                                        {/* Top Row: Avatar, Name, Email & Status */}
+                                        <div className="flex items-start justify-between gap-2.5">
+                                            <div className="flex items-start gap-3 min-w-0 flex-1">
+                                                <div className="w-9 h-9 rounded-xl bg-ustp-navy text-ustp-gold font-bold text-xs flex items-center justify-center shrink-0 border border-ustp-navy/20 dark:border-ustp-gold/30">
+                                                    {getInitials(account.name)}
+                                                </div>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span className="font-bold text-sm text-slate-900 dark:text-white break-words">
+                                                            {account.name}
+                                                        </span>
+                                                        {isSelf && (
+                                                            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                                                                YOU
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <span className="text-[11px] text-slate-500 dark:text-slate-400 break-all block mt-0.5">
+                                                        {account.email}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <span
+                                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0 ${
+                                                    isSuspended
+                                                        ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-800'
+                                                        : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800'
+                                                }`}
+                                            >
+                                                <span className={`w-1.5 h-1.5 rounded-full ${isSuspended ? 'bg-rose-500' : 'bg-emerald-500'}`} />
+                                                {account.status}
+                                            </span>
+                                        </div>
+
+                                        {/* Metadata Row: USTP ID, Role, Contact */}
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
+                                                {account.id_number}
+                                            </span>
+                                            {account.role === 'student' ? (
+                                                <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                                    STUDENT
+                                                </span>
+                                            ) : (
+                                                <select
+                                                    disabled={actionLoadingId === accountId || isSelf}
+                                                    value={account.role}
+                                                    onChange={(e) => handleChangeRole(account, e.target.value)}
+                                                    className={`text-xs font-bold uppercase rounded-lg px-2 py-1 border transition-all ${
+                                                        account.role === 'admin'
+                                                            ? 'bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800'
+                                                            : 'bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                                                    }`}
+                                                    aria-label={`Change role for ${account.name}`}
+                                                >
+                                                    <option value="custodian">CUSTODIAN</option>
+                                                    <option value="admin">ADMIN</option>
+                                                </select>
+                                            )}
+                                            {account.contact_number && (
+                                                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                                    {account.contact_number}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {/* Actions Row */}
+                                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                                            {account.role === 'student' && (
+                                                <button
+                                                    type="button"
+                                                    disabled={actionLoadingId === accountId}
+                                                    onClick={() => handleTogglePeerLender(account)}
+                                                    className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
+                                                        isP2P
+                                                            ? 'bg-amber-500/10 text-amber-700 dark:text-ustp-gold border border-amber-400 dark:border-amber-600'
+                                                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                                    }`}
+                                                >
+                                                    <Sparkles className={`w-3.5 h-3.5 ${isP2P ? 'text-ustp-gold' : ''}`} />
+                                                    <span>P2P: {isP2P ? 'Granted' : 'Disabled'}</span>
+                                                </button>
+                                            )}
+
+                                            <button
+                                                type="button"
+                                                disabled={actionLoadingId === accountId || isSelf}
+                                                onClick={() => handleToggleStatus(account)}
+                                                className={`flex-1 px-3 py-2 rounded-xl text-xs font-semibold transition-all text-center ${
+                                                    isSelf
+                                                        ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700'
+                                                        : isSuspended
+                                                        ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs'
+                                                        : 'bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60'
+                                                }`}
+                                            >
+                                                {isSuspended ? 'Reactivate' : 'Suspend'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Desktop Table (>= md) */}
+                        <div className="hidden md:block overflow-x-auto" tabIndex={0} role="region" aria-label="Campus accounts directory">
+                            <table className="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr className="border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                                     <th className="py-3 px-4">Campus Account</th>
@@ -515,7 +638,8 @@ export default function AdminUsersView() {
                                 })}
                             </tbody>
                         </table>
-                    </div>
+                        </div>
+                    </>
                 )}
             </div>
 

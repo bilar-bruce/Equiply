@@ -162,7 +162,7 @@ function MainLayout({ onNavigateToLogin }) {
     };
 
     return (
-        <div className="min-h-screen bg-canvas-light dark:bg-canvas-dark text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row font-['Inter',sans-serif]">
+        <div className="min-h-dvh bg-canvas-light dark:bg-canvas-dark text-slate-900 dark:text-slate-100 flex flex-col lg:flex-row font-['Inter',sans-serif]">
             {/* Left-Hand Sidebar Navigation */}
             <Sidebar
                 activeTab={activeTab}
@@ -175,9 +175,9 @@ function MainLayout({ onNavigateToLogin }) {
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Toast Notification */}
                 {toastMessage && (
-                    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40 shadow-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 animate-in slide-in-from-bottom-5">
+                    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-sm z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40 shadow-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 animate-in slide-in-from-bottom-5">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                        <span>{toastMessage}</span>
+                        <span className="break-words">{toastMessage}</span>
                     </div>
                 )}
 

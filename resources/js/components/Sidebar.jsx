@@ -293,7 +293,7 @@ export default function Sidebar({ activeTab, setActiveTab, onNavigateToLogin, on
     return (
         <>
             {/* Top Bar for Mobile & Tablet (< lg) */}
-            <header className="lg:hidden sticky top-0 z-30 w-full bg-white dark:bg-[#120E2E] border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+            <header className="lg:hidden sticky top-0 z-30 w-full bg-white dark:bg-[#120E2E] border-b border-slate-200 dark:border-slate-800 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] flex items-center justify-between">
                 <div className="flex items-center gap-2.5" onClick={() => handleNavClick('catalog')}>
                     <div className="w-8 h-8 rounded-lg bg-ustp-navy flex items-center justify-center shadow-xs">
                         <Layers className="w-4 h-4 text-ustp-gold" />
@@ -334,15 +334,15 @@ export default function Sidebar({ activeTab, setActiveTab, onNavigateToLogin, on
 
             {/* Mobile Slide-Over Drawer Overlay */}
             {mobileOpen && (
-                <div className="lg:hidden fixed inset-0 z-50 flex">
+                <div className="lg:hidden fixed inset-0 z-50 flex overscroll-contain">
                     {/* Backdrop */}
                     <div
-                        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+                        className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity overflow-hidden overscroll-contain"
                         onClick={() => setMobileOpen(false)}
                     />
 
                     {/* Drawer Content */}
-                    <aside className="relative z-50 w-72 max-w-[80vw] h-full bg-white dark:bg-[#120E2E] shadow-2xl flex flex-col border-r border-slate-200 dark:border-slate-800 animate-in slide-in-from-left duration-200">
+                    <aside className="relative z-50 w-72 max-w-[82vw] h-dvh overflow-y-auto overscroll-contain bg-white dark:bg-[#120E2E] shadow-2xl flex flex-col border-r border-slate-200 dark:border-slate-800 animate-in slide-in-from-left duration-200">
                         {sidebarContent}
                     </aside>
                 </div>

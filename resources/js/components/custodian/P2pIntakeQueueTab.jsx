@@ -67,13 +67,13 @@ export default function P2pIntakeQueueTab({
                         )}
                     </div>
 
-                    <div className="self-end lg:self-center">
+                    <div className="self-stretch lg:self-center">
                         <button
                             disabled={actionLoading}
                             onClick={() => onVerifyIntake(item.id || item._id)}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                            className="w-full lg:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                         >
-                            <ShieldCheck className="w-3.5 h-3.5 text-ustp-gold" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-ustp-gold shrink-0" />
                             <span>Verify & Accept Intake</span>
                         </button>
                     </div>

@@ -175,9 +175,9 @@ export default function LoginPage({ onContinueAsGuest }) {
     };
 
     return (
-        <div className="min-h-screen w-full bg-canvas-light dark:bg-[#0E0B25] flex flex-col lg:flex-row font-['Inter',sans-serif]">
-            {/* Left Panel: USTP Branding & 3-Step Campus Borrowing Stepper */}
-            <aside aria-label="Equiply overview" className="lg:w-7/12 xl:w-3/5 bg-ustp-navy dark:bg-[#0E0B25] text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-ustp-navy-light/40 dark:border-[#282256] relative overflow-hidden">
+        <div className="min-h-dvh w-full bg-canvas-light dark:bg-[#0E0B25] flex flex-col lg:flex-row font-['Inter',sans-serif]">
+            {/* Left Panel: USTP Branding & 3-Step Campus Borrowing Stepper (Below form on mobile, left split on desktop) */}
+            <aside aria-label="Equiply overview" className="order-2 lg:order-1 lg:w-7/12 xl:w-3/5 bg-ustp-navy dark:bg-[#0E0B25] text-white p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-ustp-navy-light/40 dark:border-[#282256] relative overflow-hidden">
                 {/* Subtle Geometric Background Elements */}
                 <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-ustp-navy-light/20 blur-3xl pointer-events-none" aria-hidden="true" />
                 <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" aria-hidden="true" />
@@ -289,8 +289,28 @@ export default function LoginPage({ onContinueAsGuest }) {
                 </div>
             </aside>
 
-            {/* Right Panel: Clean Sign-In Form & Guest Access */}
-            <main className="lg:w-5/12 xl:w-2/5 bg-white dark:bg-[#141033] p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+            {/* Right Panel: Clean Sign-In Form & Guest Access (First on mobile, right split on desktop) */}
+            <main className="order-1 lg:order-2 lg:w-5/12 xl:w-2/5 bg-white dark:bg-[#141033] p-5 sm:p-10 lg:p-12 flex flex-col justify-between">
+                {/* Compact Mobile Brand Header (hidden on desktop where left aside shows brand) */}
+                <div className="lg:hidden flex items-center gap-3 pb-5 mb-5 border-b border-slate-200 dark:border-[#282256]">
+                    <div className="w-10 h-10 rounded-xl bg-ustp-navy dark:bg-[#19143E] border border-ustp-gold/30 flex items-center justify-center shadow-sm shrink-0">
+                        <Layers className="w-5 h-5 text-ustp-gold" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                            <span className="font-extrabold text-xl tracking-tight text-ustp-navy dark:text-white font-['Outfit']">
+                                Equip<span className="text-ustp-gold">ly</span>
+                            </span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-ustp-gold border border-amber-500/30">
+                                USTP
+                            </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                            Campus Equipment Portal
+                        </p>
+                    </div>
+                </div>
+
                 {/* Main Sign-In or Password Recovery Card Content */}
                 <div className="max-w-md w-full mx-auto my-auto space-y-6">
                     {recoveryStep === null ? (
@@ -334,7 +354,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                         placeholder="e.g. 2024300616 or user@campus.edu"
                                         value={loginInput}
                                         onChange={(e) => setLoginInput(e.target.value)}
-                                        className="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flat-input"
+                                        className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-medium flat-input"
                                     />
                                 </div>
 
@@ -365,7 +385,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                             placeholder="••••••••"
                                             value={password}
                                             onChange={(e) => setPassword(e.target.value)}
-                                            className="w-full px-3.5 py-2.5 pr-11 rounded-xl text-xs font-mono flat-input"
+                                            className="w-full px-3.5 py-2.5 pr-11 rounded-xl text-base sm:text-xs font-mono flat-input"
                                         />
                                         <button
                                             type="button"
@@ -499,7 +519,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                             placeholder="e.g. 2024300616 or student@ustp.edu.ph"
                                             value={resetLogin}
                                             onChange={(e) => setResetLogin(e.target.value)}
-                                            className="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium flat-input"
+                                            className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-medium flat-input"
                                         />
                                         <p id="reset-identifier-hint" className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
                                             We will dispatch a 6-digit OTP to the email linked to your campus record.
@@ -558,7 +578,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                             placeholder="123456"
                                             value={resetOtp}
                                             onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                                            className="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-[0.25em] text-center flat-input"
+                                            className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-sm font-mono font-bold tracking-[0.25em] text-center flat-input"
                                         />
                                         <p id="reset-otp-hint" className="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
                                             Code expires in 15 minutes and is valid for a single use.
@@ -581,7 +601,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                                 placeholder="Minimum 8 characters"
                                                 value={newPassword}
                                                 onChange={(e) => setNewPassword(e.target.value)}
-                                                className="w-full px-3.5 py-2.5 pr-11 rounded-xl text-xs font-mono flat-input"
+                                                className="w-full px-3.5 py-2.5 pr-11 rounded-xl text-base sm:text-xs font-mono flat-input"
                                             />
                                             <button
                                                 type="button"
@@ -610,7 +630,7 @@ export default function LoginPage({ onContinueAsGuest }) {
                                             placeholder="Re-enter your new password"
                                             value={confirmPassword}
                                             onChange={(e) => setConfirmPassword(e.target.value)}
-                                            className="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono flat-input"
+                                            className="w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-mono flat-input"
                                         />
                                     </div>
 

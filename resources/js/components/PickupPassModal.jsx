@@ -15,14 +15,14 @@ export default function PickupPassModal({ rental, user, remainingMins, onClose }
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-[2px]"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-[2px] overflow-hidden overscroll-contain"
             role="dialog"
             aria-modal="true"
             aria-labelledby="pickup-pass-title"
         >
-            <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div className="w-full max-w-sm max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
                 {/* Header */}
-                <div className="px-5 py-4 bg-ustp-navy text-white flex items-center justify-between">
+                <div className="px-5 py-4 bg-ustp-navy text-white flex items-center justify-between shrink-0">
                     <div className="flex items-center gap-2.5">
                         <div className="w-8 h-8 rounded-lg bg-ustp-gold/20 text-ustp-gold flex items-center justify-center">
                             <QrCode className="w-4 h-4" />
@@ -47,12 +47,12 @@ export default function PickupPassModal({ rental, user, remainingMins, onClose }
                 </div>
 
                 {/* Body */}
-                <div className="p-5 space-y-4">
+                <div className="p-5 space-y-4 overflow-y-auto overscroll-contain">
                     {/* Scannable SVG QR Code */}
                     <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white border-2 border-ustp-navy/15 shadow-inner">
                         <svg
                             viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
-                            className="w-48 h-48"
+                            className="w-44 h-44 sm:w-48 sm:h-48"
                             shapeRendering="crispEdges"
                             role="img"
                             aria-label={`QR Code for ${rentalCode}`}

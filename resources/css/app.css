@@ -37,6 +37,29 @@
     color-scheme: dark;
 }
 
+/* Mobile-First Responsive Typography, Wrapping & Touch Ergonomics */
+body {
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+/* Clear the sticky mobile header when focusing form fields */
+@media (max-width: 1023px) {
+    html {
+        scroll-padding-top: 4.5rem;
+    }
+}
+
+/* Comfortable touch targets on coarse-pointer (touchscreen) devices without affecting desktop */
+@media (pointer: coarse) {
+    :where(select, input:not([type="checkbox"], [type="radio"])) {
+        min-block-size: 44px;
+    }
+}
+
 /* Crisp Flat Surfaces (USTP Design System: Replaces Glassmorphism & Blurs) */
 .glass-panel, .flat-panel {
     background-color: #FFFFFF;

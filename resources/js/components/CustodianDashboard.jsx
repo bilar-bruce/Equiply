@@ -261,18 +261,18 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
     return (
         <div className="space-y-6">
             {/* Header Banner */}
-            <div className="p-6 rounded-2xl flat-panel relative">
+            <div className="p-4 sm:p-6 rounded-2xl flat-panel relative">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center">
-                            <ShieldCheck className="w-6 h-6" />
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center shrink-0">
+                            <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-xl sm:text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
                                     Custodian Operations Desk
                                 </h1>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
                                     FACILITY DESK
                                 </span>
                             </div>
@@ -282,11 +282,12 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                         <button
                             onClick={fetchRentals}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
+                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs shrink-0"
                             title="Refresh records"
+                            aria-label="Refresh records"
                         >
                             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                             <span className="hidden sm:inline">Refresh Desk</span>
@@ -294,10 +295,10 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
 
                         <button
                             onClick={() => setEnrollModalOpen(true)}
-                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                         >
-                            <UserPlus className="w-3.5 h-3.5 text-ustp-gold" />
-                            <span>+ Enroll Student</span>
+                            <UserPlus className="w-3.5 h-3.5 text-ustp-gold shrink-0" />
+                            <span>Enroll Student</span>
                         </button>
                     </div>
                 </div>
@@ -312,19 +313,19 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                         type="text"
                         value={quickScanCode}
                         onChange={(e) => setQuickScanCode(e.target.value)}
-                        placeholder="Scan QR pass or type RNT-2026-XXXXXX and press Enter..."
-                        className="flex-1 px-3.5 py-2 rounded-lg text-xs font-mono flat-input"
+                        placeholder="Scan QR pass or type RNT-2026-XXXXXX..."
+                        className="flex-1 px-3.5 py-2 rounded-lg text-base sm:text-xs font-mono flat-input"
                     />
                     <button
                         type="submit"
-                        className="px-4 py-2 rounded-lg text-xs font-bold bg-ustp-navy hover:bg-ustp-navy/90 text-white dark:bg-ustp-gold dark:text-ustp-navy transition-colors shrink-0"
+                        className="px-4 py-2.5 sm:py-2 rounded-lg text-xs font-bold bg-ustp-navy hover:bg-ustp-navy/90 text-white dark:bg-ustp-gold dark:text-ustp-navy transition-colors shrink-0"
                     >
                         Lookup & Open
                     </button>
                 </form>
 
                 {/* Metrics Cards */}
-                <div className="grid grid-cols-3 gap-3 mt-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Pending Release</span>
                         <div className="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 font-mono">{pendingCount}</div>
@@ -355,12 +356,12 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                         placeholder="Search by rental code (e.g. RNT-2026)..."
                         value={searchCode}
                         onChange={(e) => setSearchCode(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 rounded-xl text-xs flat-input"
+                        className="w-full pl-10 pr-4 py-2 rounded-xl text-base sm:text-xs flat-input"
                     />
                 </div>
 
-                {/* Status Tabs */}
-                <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto no-scrollbar">
+                {/* Status Tabs (Wrapped on mobile for zero horizontal scroll) */}
+                <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                     {[
                         { id: 'all', label: 'All Records' },
                         { id: 'pending', label: 'Pending Release' },
@@ -544,12 +545,12 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                                 </div>
 
                                 {/* Right Actions */}
-                                <div className="flex items-center gap-2 self-end lg:self-center">
+                                <div className="flex flex-wrap items-center gap-2 self-stretch lg:self-center">
                                     {isPending && (
                                         <button
                                             disabled={actionLoading}
                                             onClick={() => handleCheckout(rental.id || rental._id)}
-                                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                                            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                                         >
                                             <Send className="w-3.5 h-3.5 text-ustp-gold" />
                                             Authorize Handover
@@ -567,7 +568,7 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                                                 setDamageFee('0');
                                                 setCheckinNotes('');
                                             }}
-                                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
+                                            className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
                                         >
                                             <RotateCcw className="w-3.5 h-3.5" />
                                             Process Check-in Return
@@ -580,7 +581,7 @@ export default function CustodianDashboard({ onRefreshTrigger, refreshKey = 0, i
                                                 <button
                                                     disabled={actionLoading}
                                                     onClick={() => handleSettlePayout(rental.id || rental._id)}
-                                                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs transition-colors"
+                                                    className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs transition-colors"
                                                 >
                                                     <span>Disburse P2P Payout ({formatPHP(rental.financials?.total_fee ?? 0)})</span>
                                                 </button>

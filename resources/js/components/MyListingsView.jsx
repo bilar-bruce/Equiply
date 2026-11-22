@@ -4,7 +4,6 @@ import { useAuth } from '../context/AuthContext';
 import { useFeedback } from '../context/FeedbackContext';
 import { formatPHP } from '../utils/currency';
 import RegisterListingModal from './peer-lender/RegisterListingModal';
-import EditRateModal from './peer-lender/EditRateModal';
 import {
     Sparkles,
     Package,
@@ -19,7 +18,6 @@ import {
     Lock,
     Unlock,
     Tag,
-    Edit3,
     Archive,
     RotateCcw,
     Layers,
@@ -53,11 +51,6 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
     const [depositRequired, setDepositRequired] = useState(true);
     const [specNotes, setSpecNotes] = useState('');
     const [submitting, setSubmitting] = useState(false);
-
-    // Rate edit modal state
-    const [editItem, setEditItem] = useState(null);
-    const [editRate, setEditRate] = useState('');
-    const [savingEdit, setSavingEdit] = useState(false);
 
     const showToast = (msg, isError = false) => {
         pushToast({
@@ -162,29 +155,6 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
         }
     };
 
-    // Update rental rate
-    const handleEditRateSubmit = async (e) => {
-        e.preventDefault();
-        if (!editItem) return;
-        setSavingEdit(true);
-
-        const itemId = editItem.id || editItem._id;
-        try {
-            const parsedRate = parseFloat(editRate) || 0.0;
-            await peerLenderApi.updateListing(itemId, {
-                rental_rate_flat: parsedRate,
-                rental_rate_hr: parsedRate,
-            });
-            showToast(`Rental rate updated for [${editItem.item_code}].`);
-            setEditItem(null);
-            await fetchListings();
-        } catch (err) {
-            showToast(err.response?.data?.message || 'Failed to update rate.', true);
-        } finally {
-            setSavingEdit(false);
-        }
-    };
-
     return (
         <div className="space-y-6">
             {/* Toast Feedback */}
@@ -206,18 +176,18 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
             )}
 
             {/* Header Banner */}
-            <div className="p-6 rounded-2xl flat-panel">
+            <div className="p-4 sm:p-6 rounded-2xl flat-panel">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-ustp-gold border border-amber-500/20 flex items-center justify-center shrink-0">
-                            <Sparkles className="w-6 h-6" />
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-500/10 text-amber-600 dark:text-ustp-gold border border-amber-500/20 flex items-center justify-center shrink-0">
+                            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-xl sm:text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
                                     Peer Lender Portal
                                 </h1>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-ustp-gold border border-amber-300 dark:border-amber-700/50">
                                     VERIFIED LENDER
                                 </span>
                             </div>
@@ -227,11 +197,12 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                         <button
                             onClick={fetchListings}
-                            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
+                            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs shrink-0"
                             title="Refresh your listings"
+                            aria-label="Refresh your listings"
                         >
                             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                             <span className="hidden sm:inline">Refresh</span>
@@ -239,10 +210,10 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
 
                         <button
                             onClick={() => setRegisterModalOpen(true)}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
+                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-ustp-navy hover:bg-ustp-navy-hover text-white shadow-xs transition-colors"
                         >
-                            <Plus className="w-4 h-4 text-ustp-gold" />
-                            <span>+ List Equipment with Facility</span>
+                            <Plus className="w-4 h-4 text-ustp-gold shrink-0" />
+                            <span>List Equipment with Facility</span>
                         </button>
                     </div>
                 </div>
@@ -289,7 +260,7 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                         <span className="text-[10px] text-indigo-700/80 dark:text-indigo-400/80">Disbursed at desk</span>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+                    <div className="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
                         <span className="text-[10px] uppercase font-bold text-slate-400 dark:text-slate-500 block">
                             Accrued Earnings
                         </span>
@@ -332,125 +303,218 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                         </p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr className="border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                                    <th className="py-3 px-4">Equipment Item</th>
-                                    <th className="py-3 px-4">Item Code</th>
-                                    <th className="py-3 px-4">Category</th>
-                                    <th className="py-3 px-4">Rental Rate</th>
-                                    <th className="py-3 px-4">Vault Status</th>
-                                    <th className="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                                {items.map((item) => {
-                                    const itemId = item.id || item._id;
-                                    const isLocked = item.availability_stat === 'reserved' || item.availability_stat === 'rented';
-                                    const isPendingIntake = item.availability_stat === 'pending_intake';
-                                    const isWithdrawn = item.availability_stat === 'withdrawn';
-                                    const isAvailable = item.availability_stat === 'available';
+                    <>
+                        {/* Mobile Stacked Cards (< md): Zero horizontal scrolling */}
+                        <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800/70">
+                            {items.map((item) => {
+                                const itemId = item.id || item._id;
+                                const isLocked = item.availability_stat === 'reserved' || item.availability_stat === 'rented';
+                                const isPendingIntake = item.availability_stat === 'pending_intake';
+                                const isWithdrawn = item.availability_stat === 'withdrawn';
+                                const isAvailable = item.availability_stat === 'available';
 
-                                    return (
-                                        <tr
-                                            key={itemId}
-                                            className={`hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors ${
-                                                isWithdrawn ? 'opacity-60 bg-slate-50/40 dark:bg-slate-900/20' : ''
-                                            }`}
-                                        >
-                                            {/* Name & Details */}
-                                            <td className="py-3.5 px-4">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-ustp-gold border border-amber-500/20 flex items-center justify-center shrink-0">
-                                                        <Package className="w-4 h-4" />
-                                                    </div>
-                                                    <div>
-                                                        <span className="font-bold text-slate-900 dark:text-white block">
-                                                            {item.name}
-                                                        </span>
-                                                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-mono">
-                                                            {item.deposit_required ? 'Deposit Required' : 'Zero Deposit'}
-                                                        </span>
-                                                    </div>
+                                return (
+                                    <div
+                                        key={itemId}
+                                        className={`p-4 space-y-3 ${
+                                            isWithdrawn ? 'opacity-65 bg-slate-50/40 dark:bg-slate-900/20' : ''
+                                        }`}
+                                    >
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="flex items-start gap-3 min-w-0 flex-1">
+                                                <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-ustp-gold border border-amber-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <Package className="w-4 h-4" />
                                                 </div>
-                                            </td>
+                                                <div className="min-w-0">
+                                                    <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                                                        {item.name}
+                                                    </h3>
+                                                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-mono mt-0.5">
+                                                        {item.deposit_required ? 'Deposit Required' : 'Zero Deposit'}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div className="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 text-right shrink-0">
+                                                {formatPHP(item.rental_rate_flat ?? item.rental_rate_hr ?? 30)}
+                                                <span className="block text-[10px] text-slate-400 font-normal">flat</span>
+                                            </div>
+                                        </div>
 
-                                            {/* Item Code */}
-                                            <td className="py-3.5 px-4">
-                                                <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
-                                                    {item.item_code}
-                                                </span>
-                                            </td>
-
-                                            {/* Category */}
-                                            <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-medium">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
+                                                {item.item_code}
+                                            </span>
+                                            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
                                                 {item.category}
-                                            </td>
+                                            </span>
+                                            {isPendingIntake && (
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 animate-pulse">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                                    Pending Desk Intake
+                                                </span>
+                                            )}
+                                            {isAvailable && (
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                                    Active in Catalog
+                                                </span>
+                                            )}
+                                            {item.availability_stat === 'reserved' && (
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                                    Reserved
+                                                </span>
+                                            )}
+                                            {item.availability_stat === 'rented' && (
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                                                    In Use (Loaned)
+                                                </span>
+                                            )}
+                                            {isWithdrawn && (
+                                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
+                                                    Withdrawn / Archived
+                                                </span>
+                                            )}
+                                        </div>
 
-                                            {/* Rate */}
-                                            <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                                                {formatPHP(item.rental_rate_flat ?? item.rental_rate_hr ?? 30)}{' '}
-                                                <span className="text-[10px] text-slate-400 font-normal">flat</span>
-                                            </td>
+                                        <div className="pt-1">
+                                            {isLocked ? (
+                                                <div
+                                                    className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-not-allowed"
+                                                    title="Safeguard Active: Cannot recall while item is reserved or on active loan."
+                                                >
+                                                    <Lock className="w-3.5 h-3.5" />
+                                                    <span>Loan Active — Recall Locked</span>
+                                                </div>
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    disabled={actionLoadingId === itemId}
+                                                    onClick={() => handleToggleRecall(item)}
+                                                    className={`w-full px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                                                        isWithdrawn
+                                                            ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100'
+                                                            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700'
+                                                    }`}
+                                                >
+                                                    {isWithdrawn ? 'Re-activate Listing' : 'Recall Gear'}
+                                                </button>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
 
-                                            {/* Status Badge */}
-                                            <td className="py-3.5 px-4">
-                                                {isPendingIntake && (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 animate-pulse">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                                                        Pending Desk Intake
-                                                    </span>
-                                                )}
-                                                {isAvailable && (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                                        Active in Catalog
-                                                    </span>
-                                                )}
-                                                {item.availability_stat === 'reserved' && (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                                                        Reserved
-                                                    </span>
-                                                )}
-                                                {item.availability_stat === 'rented' && (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                                        In Use (Loaned)
-                                                    </span>
-                                                )}
-                                                {isWithdrawn && (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
-                                                        Withdrawn / Archived
-                                                    </span>
-                                                )}
-                                            </td>
+                        {/* Desktop Table (>= md) */}
+                        <div className="hidden md:block overflow-x-auto" tabIndex={0} role="region" aria-label="Personal equipment inventory">
+                            <table className="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr className="border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                        <th className="py-3 px-4">Equipment Item</th>
+                                        <th className="py-3 px-4">Item Code</th>
+                                        <th className="py-3 px-4">Category</th>
+                                        <th className="py-3 px-4">Rental Rate</th>
+                                        <th className="py-3 px-4">Vault Status</th>
+                                        <th className="py-3 px-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                                    {items.map((item) => {
+                                        const itemId = item.id || item._id;
+                                        const isLocked = item.availability_stat === 'reserved' || item.availability_stat === 'rented';
+                                        const isPendingIntake = item.availability_stat === 'pending_intake';
+                                        const isWithdrawn = item.availability_stat === 'withdrawn';
+                                        const isAvailable = item.availability_stat === 'available';
 
-                                            {/* Actions with Lockout Safeguards */}
-                                            <td className="py-3.5 px-4 text-right">
-                                                <div className="flex items-center justify-end gap-2">
-                                                    {isLocked ? (
-                                                        <div
-                                                            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-not-allowed"
-                                                            title="Safeguard Active: Cannot edit or recall while item is reserved or on active loan."
-                                                        >
-                                                            <Lock className="w-3 h-3" />
-                                                            <span>Loan Active</span>
+                                        return (
+                                            <tr
+                                                key={itemId}
+                                                className={`hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors ${
+                                                    isWithdrawn ? 'opacity-60 bg-slate-50/40 dark:bg-slate-900/20' : ''
+                                                }`}
+                                            >
+                                                {/* Name & Details */}
+                                                <td className="py-3.5 px-4">
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-ustp-gold border border-amber-500/20 flex items-center justify-center shrink-0">
+                                                            <Package className="w-4 h-4" />
                                                         </div>
-                                                    ) : (
-                                                        <>
-                                                            <button
-                                                                onClick={() => {
-                                                                    setEditItem(item);
-                                                                    setEditRate(String(item.rental_rate_flat ?? item.rental_rate_hr ?? 30));
-                                                                }}
-                                                                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                                                                title="Edit rental rate"
-                                                            >
-                                                                <Edit3 className="w-3.5 h-3.5" />
-                                                            </button>
+                                                        <div>
+                                                            <span className="font-bold text-slate-900 dark:text-white block">
+                                                                {item.name}
+                                                            </span>
+                                                            <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-mono">
+                                                                {item.deposit_required ? 'Deposit Required' : 'Zero Deposit'}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </td>
 
+                                                {/* Item Code */}
+                                                <td className="py-3.5 px-4 whitespace-nowrap">
+                                                    <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
+                                                        {item.item_code}
+                                                    </span>
+                                                </td>
+
+                                                {/* Category */}
+                                                <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-medium">
+                                                    {item.category}
+                                                </td>
+
+                                                {/* Rate */}
+                                                <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                                                    {formatPHP(item.rental_rate_flat ?? item.rental_rate_hr ?? 30)}{' '}
+                                                    <span className="text-[10px] text-slate-400 font-normal">flat</span>
+                                                </td>
+
+                                                {/* Status Badge */}
+                                                <td className="py-3.5 px-4 whitespace-nowrap">
+                                                    {isPendingIntake && (
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 animate-pulse">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                                            Pending Desk Intake
+                                                        </span>
+                                                    )}
+                                                    {isAvailable && (
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                                            Active in Catalog
+                                                        </span>
+                                                    )}
+                                                    {item.availability_stat === 'reserved' && (
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                                                            Reserved
+                                                        </span>
+                                                    )}
+                                                    {item.availability_stat === 'rented' && (
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">
+                                                            <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                                                            In Use (Loaned)
+                                                        </span>
+                                                    )}
+                                                    {isWithdrawn && (
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
+                                                            Withdrawn / Archived
+                                                        </span>
+                                                    )}
+                                                </td>
+
+                                                {/* Actions with Lockout Safeguards */}
+                                                <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                                                    <div className="flex items-center justify-end gap-2">
+                                                        {isLocked ? (
+                                                            <div
+                                                                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-not-allowed"
+                                                                title="Safeguard Active: Cannot recall while item is reserved or on active loan."
+                                                            >
+                                                                <Lock className="w-3 h-3" />
+                                                                <span>Loan Active</span>
+                                                            </div>
+                                                        ) : (
                                                             <button
                                                                 disabled={actionLoadingId === itemId}
                                                                 onClick={() => handleToggleRecall(item)}
@@ -463,24 +527,24 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                                                             >
                                                                 {isWithdrawn ? 'Re-activate' : 'Recall Gear'}
                                                             </button>
-                                                        </>
-                                                    )}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 )}
             </div>
 
             {/* Payout Settlement History */}
             <div className="rounded-2xl flat-panel overflow-hidden">
-                <div className="p-4 sm:px-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div className="p-4 sm:px-6 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                        <Banknote className="w-4 h-4 text-ustp-navy dark:text-ustp-gold" />
+                        <Banknote className="w-4 h-4 text-ustp-navy dark:text-ustp-gold shrink-0" />
                         Payout Settlement History
                     </h2>
                     <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -495,61 +559,116 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                         </p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                    <th className="py-3 px-4">Rental Code</th>
-                                    <th className="py-3 px-4">Equipment</th>
-                                    <th className="py-3 px-4">Returned</th>
-                                    <th className="py-3 px-4">Earnings</th>
-                                    <th className="py-3 px-4">Payout Status</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
-                                {payoutRentals.map((r) => {
-                                    const isSettled = r.payout_status === 'settled';
-                                    return (
-                                        <tr key={r.id || r.rental_code} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                                            <td className="py-3 px-4 font-mono font-bold text-ustp-navy dark:text-ustp-gold">
+                    <>
+                        {/* Mobile Stacked Cards (< md): Zero horizontal scrolling */}
+                        <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800/70">
+                            {payoutRentals.map((r) => {
+                                const isSettled = r.payout_status === 'settled';
+                                return (
+                                    <div key={r.id || r.rental_code} className="p-4 space-y-2.5 text-xs">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-mono font-bold text-ustp-navy dark:text-ustp-gold">
                                                 {r.rental_code}
-                                            </td>
-                                            <td className="py-3 px-4">
-                                                <div className="font-semibold text-slate-900 dark:text-white">{r.item_name}</div>
-                                                <div className="text-[10px] font-mono text-slate-400">{r.item_code}</div>
-                                            </td>
-                                            <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
-                                                {r.returned_time ? new Date(r.returned_time).toLocaleString() : '—'}
-                                            </td>
-                                            <td className="py-3 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                            </span>
+                                            {isSettled ? (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                                    <CheckCircle2 className="w-3 h-3" />
+                                                    Settled
+                                                </span>
+                                            ) : (
+                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider whitespace-nowrap bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                                                    <Clock className="w-3 h-3" />
+                                                    Unclaimed
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <div className="font-semibold text-slate-900 dark:text-white leading-snug">
+                                                    {r.item_name}
+                                                </div>
+                                                <div className="text-[11px] font-mono text-slate-400 mt-0.5">
+                                                    {r.item_code}
+                                                </div>
+                                            </div>
+                                            <div className="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 shrink-0">
                                                 {formatPHP(r.total_fee ?? 0)}
-                                            </td>
-                                            <td className="py-3 px-4">
-                                                {isSettled ? (
-                                                    <div>
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                                                            <CheckCircle2 className="w-3 h-3" />
-                                                            Settled
+                                            </div>
+                                        </div>
+
+                                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-800/70">
+                                            <span>
+                                                Returned: {r.returned_time ? new Date(r.returned_time).toLocaleString() : '—'}
+                                            </span>
+                                            {isSettled && r.payout_settled_at && (
+                                                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                                                    Paid {new Date(r.payout_settled_at).toLocaleDateString()}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Desktop Table (>= md) */}
+                        <div className="hidden md:block overflow-x-auto" tabIndex={0} role="region" aria-label="Payout settlement history">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        <th className="py-3 px-4">Rental Code</th>
+                                        <th className="py-3 px-4">Equipment</th>
+                                        <th className="py-3 px-4">Returned</th>
+                                        <th className="py-3 px-4">Earnings</th>
+                                        <th className="py-3 px-4">Payout Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
+                                    {payoutRentals.map((r) => {
+                                        const isSettled = r.payout_status === 'settled';
+                                        return (
+                                            <tr key={r.id || r.rental_code} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                                <td className="py-3 px-4 font-mono font-bold text-ustp-navy dark:text-ustp-gold whitespace-nowrap">
+                                                    {r.rental_code}
+                                                </td>
+                                                <td className="py-3 px-4">
+                                                    <div className="font-semibold text-slate-900 dark:text-white">{r.item_name}</div>
+                                                    <div className="text-[10px] font-mono text-slate-400">{r.item_code}</div>
+                                                </td>
+                                                <td className="py-3 px-4 text-slate-600 dark:text-slate-300">
+                                                    {r.returned_time ? new Date(r.returned_time).toLocaleString() : '—'}
+                                                </td>
+                                                <td className="py-3 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                                                    {formatPHP(r.total_fee ?? 0)}
+                                                </td>
+                                                <td className="py-3 px-4 whitespace-nowrap">
+                                                    {isSettled ? (
+                                                        <div>
+                                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                                                                <CheckCircle2 className="w-3 h-3" />
+                                                                Settled
+                                                            </span>
+                                                            {r.payout_settled_at && (
+                                                                <div className="text-[10px] text-slate-400 mt-0.5">
+                                                                    {new Date(r.payout_settled_at).toLocaleDateString()}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    ) : (
+                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                                                            <Clock className="w-3 h-3" />
+                                                            Unclaimed
                                                         </span>
-                                                        {r.payout_settled_at && (
-                                                            <div className="text-[10px] text-slate-400 mt-0.5">
-                                                                {new Date(r.payout_settled_at).toLocaleDateString()}
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                                                        <Clock className="w-3 h-3" />
-                                                        Unclaimed
-                                                    </span>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </>
                 )}
             </div>
 
@@ -569,16 +688,6 @@ export default function MyListingsView({ refreshKey = 0, isActive = true }) {
                 submitting={submitting}
                 onSubmit={handleRegisterSubmit}
                 onClose={() => setRegisterModalOpen(false)}
-            />
-
-            {/* Modal: Edit Rental Rate */}
-            <EditRateModal
-                item={editItem}
-                editRate={editRate}
-                setEditRate={setEditRate}
-                savingEdit={savingEdit}
-                onSubmit={handleEditRateSubmit}
-                onClose={() => setEditItem(null)}
             />
         </div>
     );

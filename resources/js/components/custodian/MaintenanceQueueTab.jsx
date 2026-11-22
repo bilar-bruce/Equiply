@@ -63,13 +63,13 @@ export default function MaintenanceQueueTab({
                         )}
                     </div>
 
-                    <div className="self-end lg:self-center">
+                    <div className="self-stretch lg:self-center">
                         <button
                             disabled={actionLoading}
                             onClick={() => onOpenResolveModal(item)}
-                            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
+                            className="w-full lg:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors"
                         >
-                            <Wrench className="w-3.5 h-3.5" />
+                            <Wrench className="w-3.5 h-3.5 shrink-0" />
                             <span>Mark Repaired & Restore to Catalog</span>
                         </button>
                     </div>

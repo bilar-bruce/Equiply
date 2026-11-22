@@ -107,18 +107,18 @@ export default function CustodianHistoryView({ refreshKey, isActive = true }) {
     return (
         <div className="space-y-6">
             {/* Header Banner */}
-            <div className="p-6 rounded-2xl flat-panel relative">
+            <div className="p-4 sm:p-6 rounded-2xl flat-panel relative">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center">
-                            <History className="w-6 h-6" />
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-ustp-navy/10 text-ustp-navy dark:bg-ustp-navy-deep dark:text-ustp-gold border border-ustp-navy/20 dark:border-ustp-gold/30 flex items-center justify-center shrink-0">
+                            <History className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <h1 className="text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h1 className="text-xl sm:text-2xl font-bold text-ustp-navy dark:text-white font-['Outfit']">
                                     Campus Loan & Audit History
                                 </h1>
-                                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700/50">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700/50">
                                     AUDIT ARCHIVE
                                 </span>
                             </div>
@@ -175,11 +175,11 @@ export default function CustodianHistoryView({ refreshKey, isActive = true }) {
                         placeholder="Search by rental code, student ID, name..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 rounded-xl text-xs flat-input"
+                        className="w-full pl-10 pr-4 py-2 rounded-xl text-base sm:text-xs flat-input"
                     />
                 </div>
 
-                <div className="flex items-center gap-1.5 self-start sm:self-auto">
+                <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto">
                     {[
                         { id: 'all', label: 'All History' },
                         { id: 'returned', label: 'Returned' },

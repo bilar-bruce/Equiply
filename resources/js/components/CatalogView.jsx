@@ -21,7 +21,8 @@ import {
     Building2,
     Users,
     Clock,
-    RotateCcw
+    RotateCcw,
+    SlidersHorizontal
 } from 'lucide-react';
 
 // Maps item characteristics to instantaneous SVG vector representations (0ms network delay)
@@ -135,6 +136,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
     const [selectedCategory, setSelectedCategory] = useState('all');
     const [selectedAvailability, setSelectedAvailability] = useState('all');
     const [selectedOwnerType, setSelectedOwnerType] = useState('all');
+    const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
     const searchInputRef = useRef(null);
     const searchId = useId();
     const availabilityId = useId();
@@ -311,6 +313,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
     };
 
     const hasActiveFilters = searchQuery !== '' || selectedCategory !== 'all' || selectedAvailability !== 'all' || selectedOwnerType !== 'all';
+    const activeDropdownCount = (selectedAvailability !== 'all' ? 1 : 0) + (selectedOwnerType !== 'all' ? 1 : 0);
 
     const handleResetAllFilters = () => {
         setSearchQuery('');
@@ -361,40 +364,63 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
 
                 {/* Search & Select Controls */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                    <div className="sm:col-span-6 relative">
-                        <label htmlFor={searchId} className="sr-only">
-                            Search equipment by name, serial code, or tag
-                        </label>
-                        <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
-                        <input
-                            id={searchId}
-                            ref={searchInputRef}
-                            type="search"
-                            placeholder="Search gear name, serial code, or tags (e.g. 'Lab Coat', 'fx-991CW')..."
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-10 pr-12 py-2 rounded-xl text-xs flat-input"
-                        />
-                        <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                            {searchQuery ? (
-                                <button
-                                    type="button"
-                                    onClick={handleClearSearch}
-                                    aria-label="Clear search query"
-                                    className="p-1.5 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ustp-navy dark:focus-visible:outline-ustp-gold"
-                                >
-                                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                                </button>
-                            ) : (
-                                <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded shadow-xs">
-                                    /
-                                </kbd>
-                            )}
+                    <div className="sm:col-span-6 flex items-center gap-2">
+                        <div className="relative flex-1 min-w-0">
+                            <label htmlFor={searchId} className="sr-only">
+                                Search equipment by name, serial code, or tag
+                            </label>
+                            <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                            <input
+                                id={searchId}
+                                ref={searchInputRef}
+                                type="search"
+                                placeholder="Search gear name, code, or tags..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="w-full pl-10 pr-10 sm:pr-12 py-2 rounded-xl text-base sm:text-xs flat-input"
+                            />
+                            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                                {searchQuery ? (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearSearch}
+                                        aria-label="Clear search query"
+                                        className="p-1.5 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ustp-navy dark:focus-visible:outline-ustp-gold"
+                                    >
+                                        <X className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </button>
+                                ) : (
+                                    <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded shadow-xs">
+                                        /
+                                    </kbd>
+                                )}
+                            </div>
                         </div>
+
+                        {/* Mobile-only Filters Toggle */}
+                        <button
+                            type="button"
+                            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+                            aria-expanded={mobileFiltersOpen}
+                            aria-label="Toggle availability and ownership filters"
+                            className={`sm:hidden shrink-0 inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl text-xs font-semibold border transition-colors ${
+                                mobileFiltersOpen || activeDropdownCount > 0
+                                    ? 'bg-ustp-navy text-white border-ustp-navy dark:bg-ustp-gold dark:text-ustp-navy-deep dark:border-ustp-gold'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                            }`}
+                        >
+                            <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Filters</span>
+                            {activeDropdownCount > 0 && (
+                                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-ustp-gold text-ustp-navy-deep dark:bg-ustp-navy-deep dark:text-ustp-gold">
+                                    {activeDropdownCount}
+                                </span>
+                            )}
+                        </button>
                     </div>
 
                     {/* Availability Filter */}
-                    <div className="sm:col-span-3">
+                    <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} sm:block sm:col-span-3`}>
                         <label htmlFor={availabilityId} className="sr-only">
                             Filter by availability state
                         </label>
@@ -402,7 +428,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
                             id={availabilityId}
                             value={selectedAvailability}
                             onChange={(e) => setSelectedAvailability(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl text-xs flat-input font-medium"
+                            className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input font-medium"
                         >
                             <option value="all">All Availability States</option>
                             <option value="available">Available Only</option>
@@ -413,7 +439,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
                     </div>
 
                     {/* Ownership Filter */}
-                    <div className="sm:col-span-3">
+                    <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} sm:block sm:col-span-3`}>
                         <label htmlFor={ownershipId} className="sr-only">
                             Filter by ownership type
                         </label>
@@ -421,7 +447,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
                             id={ownershipId}
                             value={selectedOwnerType}
                             onChange={(e) => setSelectedOwnerType(e.target.value)}
-                            className="w-full px-3 py-2 rounded-xl text-xs flat-input font-medium"
+                            className="w-full px-3 py-2 rounded-xl text-base sm:text-xs flat-input font-medium"
                         >
                             <option value="all">All Ownership Types</option>
                             <option value="facility">Campus Facility Only</option>

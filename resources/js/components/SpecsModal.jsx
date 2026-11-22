@@ -28,16 +28,16 @@ export default function SpecsModal({ item, onClose, onReserve }) {
     const flatRate = item.rental_rate_flat ?? item.rental_rate_hr ?? 30;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="relative w-full max-w-xl rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-hidden overscroll-contain animate-in fade-in duration-200">
+            <div className="relative w-full max-w-xl max-h-[90dvh] flex flex-col rounded-2xl bg-white dark:bg-[#151136] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
                 {/* Header Flat Accent */}
-                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold"></div>
+                <div className="h-1.5 w-full bg-ustp-navy dark:bg-ustp-gold shrink-0"></div>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain">
                     {/* Title and Close */}
                     <div className="flex items-start justify-between gap-4">
-                        <div>
-                            <div className="flex items-center gap-2 mb-1">
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-ustp-navy dark:text-ustp-gold border border-slate-200 dark:border-slate-700">
                                     {item.item_code}
                                 </span>
