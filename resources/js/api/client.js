@@ -151,10 +151,6 @@ export const peerLenderApi = {
         const res = await api.post('/peer-lender/listings', data);
         return res.data;
     },
-    updateListing: async (id, data) => {
-        const res = await api.patch(`/peer-lender/listings/${id}`, data);
-        return res.data;
-    },
     toggleRecall: async (id) => {
         const res = await api.post(`/peer-lender/listings/${id}/recall`);
         return res.data;

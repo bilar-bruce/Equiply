@@ -67,7 +67,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('peer-lender')->group(function () {
         Route::get('/listings', [PeerLenderController::class, 'index']);
         Route::post('/listings', [PeerLenderController::class, 'store']);
-        Route::patch('/listings/{id}', [PeerLenderController::class, 'update']);
         Route::post('/listings/{id}/recall', [PeerLenderController::class, 'toggleRecall']);
     });
 

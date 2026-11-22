@@ -156,65 +156,6 @@ class PeerLenderController extends Controller
     }
 
     /**
-     * Update rental rate or specifications for owned equipment.
-     * Blocked if currently 'reserved' or 'rented'.
-     */
-    public function update(Request $request, string $id): JsonResponse
-    {
-        $user = $request->user();
-
-        $item = Item::where('_id', $id)
-            ->where('owner_user_id', $user->_id)
-            ->firstOrFail();
-
-        // Recall & Mutation Safeguard
-        if (in_array($item->availability_stat, ['reserved', 'rented'])) {
-            return response()->json([
-                'message' => "Modification locked: Cannot edit equipment while it is '{$item->availability_stat}'.",
-            ], 422);
-        }
-
-        $validated = $request->validate([
-            'rental_rate_flat' => 'nullable|numeric|min:0',
-            'rental_rate_hr' => 'nullable|numeric|min:0',
-            'deposit_required' => 'nullable|boolean',
-            'specs' => 'nullable|array',
-            'tags' => 'nullable|array',
-        ]);
-
-        if (array_key_exists('rental_rate_flat', $validated) || array_key_exists('rental_rate_hr', $validated)) {
-            $rate = round((float) ($validated['rental_rate_flat'] ?? $validated['rental_rate_hr'] ?? 0.0), 2);
-            $item->rental_rate_flat = $rate;
-            $item->rental_rate_hr = $rate;
-        }
-        if (array_key_exists('deposit_required', $validated)) {
-            $item->deposit_required = (bool) $validated['deposit_required'];
-        }
-        if (array_key_exists('specs', $validated)) {
-            $item->specs = $validated['specs'];
-        }
-        if (array_key_exists('tags', $validated)) {
-            $item->tags = $validated['tags'];
-        }
-
-        $item->save();
-        Cache::forget('equiply_category_counts');
-
-        RealtimeBroadcaster::dispatch(new CatalogUpdated(
-            action: 'item_updated',
-            itemId: (string) $item->_id,
-            itemCode: $item->item_code,
-            itemName: $item->name,
-            availabilityStat: $item->availability_stat,
-        ));
-
-        return response()->json([
-            'message' => "Listing [{$item->item_code}] successfully updated.",
-            'item' => new ItemResource($item),
-        ]);
-    }
-
-    /**
      * Recall or withdraw equipment listing from active circulation.
      * Enforces safeguard: Cannot recall if 'reserved' or 'rented'.
      */

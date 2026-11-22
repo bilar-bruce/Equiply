@@ -210,12 +210,12 @@ class RoleFunctionalityAuditTest extends TestCase
         $newItem = Item::find($newId);
         $this->assertEquals('pending_intake', $newItem->availability_stat);
 
-        // Edit listing rate
+        // Post-listing rate edits are disallowed so rates cannot bypass custodian verification
         $editRes = $this->patchJson("/api/peer-lender/listings/{$newId}", [
             'rental_rate_hr' => 25.00,
         ]);
-        $editRes->assertStatus(200);
-        $this->assertEquals(25.0, (float) Item::find($newId)->rental_rate_hr);
+        $this->assertContains($editRes->status(), [404, 405]);
+        $this->assertEquals(20.0, (float) Item::find($newId)->rental_rate_hr);
 
         // Recall listing
         $recallRes = $this->postJson("/api/peer-lender/listings/{$newId}/recall");

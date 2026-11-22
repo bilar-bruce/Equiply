@@ -115,7 +115,7 @@ class PeerLenderPayoutTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_peer_lender_store_and_update_persist_rental_rate_flat_and_remain_backward_compatible_with_rental_rate_hr(): void
+    public function test_peer_lender_store_persists_rental_rate_flat_and_disallows_post_listing_rate_edits(): void
     {
         Sanctum::actingAs($this->peerLender);
 
@@ -142,31 +142,32 @@ class PeerLenderPayoutTest extends TestCase
         $this->assertEquals(65.00, $itemInDb->rental_rate_flat);
         $this->assertEquals(65.00, $itemInDb->rental_rate_hr);
 
-        // 2. Update using rental_rate_flat = 80.00
-        $updateFlatRes = $this->patchJson("/api/peer-lender/listings/{$itemId}", [
+        // 2. Store using legacy rental_rate_hr remains backward compatible
+        $storeHrRes = $this->postJson('/api/peer-lender/listings', [
+            'name' => 'TI-36X Pro Scientific Calculator',
+            'category' => 'Computation',
+            'rental_rate_hr' => 55.00,
+            'deposit_required' => false,
+        ]);
+
+        $storeHrRes->assertStatus(201);
+        $hrItemId = $storeHrRes->json('item.id');
+        $this->assertNotEmpty($hrItemId);
+        $this->createdItemIds[] = $hrItemId;
+
+        $this->assertEquals(55.00, $storeHrRes->json('item.rental_rate_flat'));
+        $this->assertEquals(55.00, $storeHrRes->json('item.rental_rate_hr'));
+
+        // 3. Post-listing rate edits via PATCH are disallowed and leave stored rate unchanged
+        $updateRes = $this->patchJson("/api/peer-lender/listings/{$itemId}", [
             'rental_rate_flat' => 80.00,
         ]);
 
-        $updateFlatRes->assertStatus(200);
-        $this->assertEquals(80.00, $updateFlatRes->json('item.rental_rate_flat'));
-        $this->assertEquals(80.00, $updateFlatRes->json('item.rental_rate_hr'));
+        $this->assertContains($updateRes->status(), [404, 405]);
 
         $itemInDb = $itemInDb->fresh();
-        $this->assertEquals(80.00, $itemInDb->rental_rate_flat);
-        $this->assertEquals(80.00, $itemInDb->rental_rate_hr);
-
-        // 3. Update using legacy rental_rate_hr = 55.00
-        $updateHrRes = $this->patchJson("/api/peer-lender/listings/{$itemId}", [
-            'rental_rate_hr' => 55.00,
-        ]);
-
-        $updateHrRes->assertStatus(200);
-        $this->assertEquals(55.00, $updateHrRes->json('item.rental_rate_flat'));
-        $this->assertEquals(55.00, $updateHrRes->json('item.rental_rate_hr'));
-
-        $itemInDb = $itemInDb->fresh();
-        $this->assertEquals(55.00, $itemInDb->rental_rate_flat);
-        $this->assertEquals(55.00, $itemInDb->rental_rate_hr);
+        $this->assertEquals(65.00, $itemInDb->rental_rate_flat);
+        $this->assertEquals(65.00, $itemInDb->rental_rate_hr);
     }
 
     public function test_completed_p2p_loan_tracks_unclaimed_earnings_and_transitions_to_settled_earnings_on_custodian_payout(): void
