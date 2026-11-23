@@ -649,7 +649,7 @@ export default function CatalogView({ onSelectSpecs, onOpenReserve, refreshKey, 
                                                 <span className="text-emerald-700 dark:text-emerald-400">
                                                     {formatPHP(item.rental_rate_flat ?? item.rental_rate_hr ?? 30)}
                                                 </span>
-                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal ml-0.5">flat</span>
+                                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-normal ml-0.5">flat / 24h</span>
                                             </div>
                                         </div>
 

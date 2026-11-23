@@ -75,7 +75,7 @@ export default function RegisterListingModal({
 
                         <div>
                             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                                Flat Rental Fee (₱) <span className="text-rose-500">*</span>
+                                Flat Rental Fee — 24h Max (₱) <span className="text-rose-500">*</span>
                             </label>
                             <input
                                 type="number"

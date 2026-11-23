@@ -8,6 +8,7 @@ use MongoDB\Laravel\Relations\BelongsTo;
 class Rental extends Model
 {
     public const OVERDUE_RATE_PER_HOUR = 15.00;
+    public const MAX_BORROW_HOURS = 24;
 
     /**
      * The connection name for the model.

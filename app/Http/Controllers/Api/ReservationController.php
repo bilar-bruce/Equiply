@@ -100,12 +100,21 @@ class ReservationController extends Controller
     {
         Rental::expireUnclaimedReservations();
 
+        $maxDueTime = now()->addHours(Rental::MAX_BORROW_HOURS)->addMinutes(5);
+
         $validated = $request->validate([
             'item_id' => 'required|string',
-            'due_time' => 'required|date|after:now',
+            'due_time' => [
+                'nullable',
+                'date',
+                'after:now',
+                'before_or_equal:' . $maxDueTime->toIso8601String(),
+            ],
             'collateral_held' => 'required|string|max:255',
             'condition_out' => 'nullable|string|max:255',
             'notes' => 'nullable|string',
+        ], [
+            'due_time.before_or_equal' => 'Borrow duration cannot exceed ' . Rental::MAX_BORROW_HOURS . ' hours for flat-rate rentals.',
         ]);
 
         $borrower = $request->user();
@@ -147,10 +156,12 @@ class ReservationController extends Controller
                 $rentalCode = 'RNT-' . $year . '-' . strtoupper(Str::random(6));
             }
 
-            $dueTime = Carbon::parse($validated['due_time'])->toIso8601String();
             $now = now();
             $requestedAt = $now->toIso8601String();
             $expiresAt = $now->copy()->addMinutes(30)->toIso8601String();
+            $dueTime = ! empty($validated['due_time'])
+                ? Carbon::parse($validated['due_time'])->toIso8601String()
+                : $now->copy()->addHours(Rental::MAX_BORROW_HOURS)->toIso8601String();
 
             // Calculate flat rental fee for borrowing checkout session
             $flatRate = (float) ($item->rental_rate_flat ?? $item->rental_rate_hr ?? 30.00);

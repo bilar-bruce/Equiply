@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Item;
 use App\Models\Rental;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -108,6 +109,76 @@ class ReservationLifecycleTest extends TestCase
         // Verify item is now reserved
         $this->p2pItem->refresh();
         $this->assertEquals('reserved', $this->p2pItem->availability_stat);
+
+        // Clean up
+        Rental::where('_id', $rentalId)->delete();
+        $this->p2pItem->availability_stat = 'available';
+        $this->p2pItem->save();
+    }
+
+    /**
+     * Test omitting due_time defaults to the fixed 24-hour flat-rate borrow window.
+     */
+    public function test_reservation_defaults_due_time_to_24_hours_when_omitted(): void
+    {
+        Sanctum::actingAs($this->student);
+
+        $response = $this->postJson('/api/reservations', [
+            'item_id' => (string) $this->p2pItem->_id,
+            'collateral_held' => 'Academic Clearance Hold: ' . $this->student->id_number,
+        ]);
+
+        $response->assertStatus(201);
+
+        $rentalId = $response->json('data.id');
+        $requestedAt = Carbon::parse($response->json('data.schedule.requested_at'));
+        $dueTime = Carbon::parse($response->json('data.schedule.due_time'));
+
+        $this->assertEquals(Rental::MAX_BORROW_HOURS, $requestedAt->diffInHours($dueTime));
+
+        // Clean up
+        Rental::where('_id', $rentalId)->delete();
+        $this->p2pItem->availability_stat = 'available';
+        $this->p2pItem->save();
+    }
+
+    /**
+     * Test reservations exceeding the 24-hour flat-rate cap are rejected (HTTP 422).
+     */
+    public function test_reservation_rejects_due_time_exceeding_24_hours(): void
+    {
+        Sanctum::actingAs($this->student);
+
+        $response = $this->postJson('/api/reservations', [
+            'item_id' => (string) $this->p2pItem->_id,
+            'due_time' => now()->addHours(Rental::MAX_BORROW_HOURS + 1)->toIso8601String(),
+            'collateral_held' => 'Academic Clearance Hold: ' . $this->student->id_number,
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors(['due_time']);
+
+        // Verify item remains available
+        $this->p2pItem->refresh();
+        $this->assertEquals('available', $this->p2pItem->availability_stat);
+    }
+
+    /**
+     * Test reservation at exactly 24 hours is permitted.
+     */
+    public function test_reservation_accepts_due_time_at_24_hour_boundary(): void
+    {
+        Sanctum::actingAs($this->student);
+
+        $response = $this->postJson('/api/reservations', [
+            'item_id' => (string) $this->p2pItem->_id,
+            'due_time' => now()->addHours(Rental::MAX_BORROW_HOURS)->toIso8601String(),
+            'collateral_held' => 'Academic Clearance Hold: ' . $this->student->id_number,
+        ]);
+
+        $response->assertStatus(201);
+
+        $rentalId = $response->json('data.id');
 
         // Clean up
         Rental::where('_id', $rentalId)->delete();

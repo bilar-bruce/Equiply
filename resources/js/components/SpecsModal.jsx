@@ -89,7 +89,7 @@ export default function SpecsModal({ item, onClose, onReserve }) {
                         <div>
                             <span className="text-slate-500 dark:text-slate-400 text-[11px] block mb-0.5">Rental Rate</span>
                             <span className="font-semibold text-emerald-600 dark:text-emerald-400 font-mono">
-                                {formatPHP(flatRate)} <span className="text-[10px] font-normal text-slate-500">flat fee</span>
+                                {formatPHP(flatRate)} <span className="text-[10px] font-normal text-slate-500">flat (24h max)</span>
                             </span>
                         </div>
                         <div className="col-span-2 sm:col-span-1">
