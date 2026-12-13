@@ -6,10 +6,10 @@ An exhaustive, interactive evaluation guide for validating system capacity, secu
 
 ## 1. Quick Automated Test Execution (CLI / IDE Terminal)
 
-Execute the full suite of **32 automated feature tests (280+ assertions)** covering every security, RBAC segregation, and transactional boundary:
+Execute the full suite of **66 automated feature and unit tests (482 assertions)** covering every security, RBAC segregation, lifecycle email, expiry/overdue, maintenance, P2P payout, real-time broadcasting, and transactional boundary:
 
 ```bash
-# Run all automated feature and unit tests
+# Run all automated feature and unit tests (66 tests)
 php artisan test
 
 # Run specifically the adversarial & edge-case test suite (includes input validation constraints)
@@ -21,8 +21,23 @@ php artisan test --filter=RoleFunctionalityAuditTest
 # Run admin account management & governance suite (student role immutability, staff P2P lockout)
 php artisan test --filter=AdminAccountManagementTest
 
-# Run atomic reservation & concurrency lifecycle tests
+# Run atomic reservation, 24-hour cap & concurrency lifecycle tests
 php artisan test --filter=ReservationLifecycleTest
+
+# Run email authentication, forced password change & OTP reset lifecycle tests
+php artisan test --filter=EmailAuthLifecycleTest
+
+# Run 30-minute reservation expiry & ₱15/hr overdue fee tests
+php artisan test --filter=ExpiryAndOverdueTest
+
+# Run maintenance queue resolution, collateral status & damage fee tests
+php artisan test --filter=MaintenanceWorkflowTest
+
+# Run peer lender listing & unclaimed/settled payout ledger tests
+php artisan test --filter=PeerLenderPayoutTest
+
+# Run Reverb real-time broadcasting unit tests
+php artisan test --filter=RealtimeEventsTest
 ```
 
 ---
@@ -132,7 +147,7 @@ php artisan test --filter=ReservationLifecycleTest
 2. **Active Loan Mutation Lockout:**
    - **Action:** Have Alex Rivera reserve Jordan's Arduino Kit.
    - **Action:** In Jordan's **"My Listings"** portal, observe the Arduino Kit row.
-   - **Observation:** The `[Recall Gear]` and `[Edit Rate]` buttons are disabled, locked with a padlock icon and tooltip: *"Loan Active: Cannot edit or recall while item is reserved or on active loan."*
+   - **Observation:** The `[Recall Gear]` button is disabled and locked while the item is `reserved` or `rented` (post-listing rental rate editing is permanently disabled by policy once listed).
 
 ---
 
@@ -236,16 +251,19 @@ php artisan test --filter=ReservationLifecycleTest
 
 ## 4. Verification Checkpoint Summary
 
-- [x] **32/32 Automated Tests Passing** (`tests/Feature/AdversarialStressTest.php`, `EquiplyApiTest.php`, `ReservationLifecycleTest.php`, `RoleFunctionalityAuditTest.php`, `AdminAccountManagementTest.php`).
-- [x] **Strict Workspace Segregation**: Custodian Desk strictly isolated to Custodians; Account Management strictly isolated to Admins.
+- [x] **66/66 Automated Tests Passing (482 Assertions)** across `AdminAccountManagementTest`, `AdversarialStressTest`, `EmailAuthLifecycleTest`, `EquiplyApiTest`, `ExpiryAndOverdueTest`, `LifecycleNotificationTest`, `MaintenanceWorkflowTest`, `PeerLenderPayoutTest`, `ProductionReadinessTest`, `ReservationLifecycleTest`, `RoleFunctionalityAuditTest`, `ExampleTest`, and `RealtimeEventsTest`.
+- [x] **Strict Workspace Segregation**: Custodian Desk & Loan History strictly isolated to Custodians; Account Management strictly isolated to Admins.
 - [x] **Staff Reservation Prohibition**: Custodians and Admins cannot reserve campus gear or access student borrowing tabs (Segregation of Duties).
 - [x] **Student Role Immutability**: Student accounts cannot be promoted to staff roles.
 - [x] **Staff P2P Exclusivity Lockout**: Staff accounts cannot possess peer lender privileges.
 - [x] **Direct Inventory Creation Guard**: Students cannot inject arbitrary items via direct catalog endpoints.
 - [x] **Dedicated Loan History Archive**: Custodians have an isolated, searchable audit tab for all concluded equipment rentals.
-- [x] **Hardened Authentication Validation**: 10-digit regex / valid email validation + 8-character minimum password constraint enforced client & server side.
+- [x] **Hardened Authentication & Email Lifecycle**: 10-digit regex / valid email validation, 8-character minimum password, forced first-login password change, and OTP-based password reset.
+- [x] **24-Hour Borrow Cap & 30-Minute Pickup Expiry**: Flat-rate reservations enforce a 24-hour maximum borrow window and auto-expire unclaimed reservations after 30 minutes.
+- [x] **Overdue, Damage & Maintenance Tracking**: Automated ₱15/hr overdue calculation, Custodian damage fee & collateral status recording, and Maintenance Queue resolution.
+- [x] **Peer Lender Payout Ledger**: Tracks unclaimed vs. settled P2P rental earnings with Custodian payout settlement.
+- [x] **Real-Time WebSockets (Laravel Reverb)**: Live catalog, custodian queue, and user notifications.
 - [x] **Zero Emojis**: Clean SVG vector icons across all cards, modals, and tables.
-- [x] **Philippine Peso (₱)**: 100% standardized base currency.
-- [x] **Flat Rate Model**: Fixed checkout rental fees per item.
-- [x] **Digital Clearance Guarantee**: ID pawning discontinued.
+- [x] **Philippine Peso (₱) & Flat Rate Model**: 100% standardized base currency with fixed checkout rental fees per item.
+- [x] **Digital Clearance Guarantee**: Physical ID pawning discontinued.
 - [x] **Multi-Document ACID Transactions**: Concurrency-locked via MongoDB Replica Set session.

@@ -23,7 +23,24 @@ Set the following environment variables in your host's secrets/config panel (nev
 ### Cache, Session & Queue
 - `CACHE_STORE=database` *(or `file` / `redis`)*
 - `SESSION_DRIVER=database` *(or `cookie`)*
-- `QUEUE_CONNECTION=sync` *(or `database` with a dedicated `php artisan queue:work` worker)*
+- `QUEUE_CONNECTION=database` *(with `DB_QUEUE_CONNECTION=sqlite_queue` or `sync` if no background worker is deployed)*
+
+### Real-Time Broadcasting (Laravel Reverb)
+```env
+BROADCAST_CONNECTION=reverb
+REVERB_APP_ID=your-app-id
+REVERB_APP_KEY=your-app-key
+REVERB_APP_SECRET=your-app-secret
+REVERB_HOST="your-reverb-host.edu.ph"
+REVERB_PORT=443
+REVERB_SCHEME=https
+
+VITE_REVERB_APP_KEY="${REVERB_APP_KEY}"
+VITE_REVERB_HOST="${REVERB_HOST}"
+VITE_REVERB_PORT="${REVERB_PORT}"
+VITE_REVERB_SCHEME="${REVERB_SCHEME}"
+```
+*(Note: If Reverb is unavailable, Equiply's `RealtimeBroadcaster` fails gracefully without interrupting API requests.)*
 
 ### Transactional Email (Choose Option A or Option B)
 
@@ -50,23 +67,28 @@ MAIL_FROM_NAME="Equiply • USTP Facility Operations"
 
 ---
 
-## 2. Laravel Task Scheduler Setup
+## 2. Background Processes (Scheduler, Reverb & Queue Worker)
 
 Equiply registers two recurring operational commands in `routes/console.php` (both running every 5 minutes with `withoutOverlapping()`):
 1. `equiply:expire-unclaimed-reservations` — Releases unclaimed `pending` reservations past their 30-minute pickup window.
 2. `equiply:send-loan-reminders` — Dispatches 30-minute due-soon reminders and overdue alerts.
 
-### Option A: Linux / Campus VPS Cron (Recommended for VMs)
-Add a single cron entry (`crontab -e`):
+### Option A: Linux / Campus VPS (Cron + Supervisor)
+Add a cron entry (`crontab -e`) for the Laravel Scheduler:
 ```cron
 * * * * * cd /var/www/equiply && php artisan schedule:run >> /dev/null 2>&1
 ```
-
-### Option B: Container / PaaS Worker (Render, Fly.io, Koyeb, Railway)
-Run a dedicated background worker service using:
+Run Reverb and the Queue Worker under Supervisor/systemd:
 ```bash
-php artisan schedule:work
+php artisan reverb:start --host=0.0.0.0 --port=8080
+php artisan queue:work --tries=3 --timeout=60
 ```
+
+### Option B: Container / PaaS Workers (Render, Fly.io, Koyeb, Railway)
+Deploy dedicated background services for:
+- **Scheduler:** `php artisan schedule:work`
+- **WebSockets:** `php artisan reverb:start`
+- **Queue Worker (if `QUEUE_CONNECTION=database`):** `php artisan queue:work`
 
 ### Verifying Registered Schedules
 ```bash

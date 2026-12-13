@@ -17,12 +17,12 @@ import {
     History
 } from 'lucide-react';
 
-export default function Sidebar({ activeTab, setActiveTab, onNavigateToLogin, onOpenAuthModal, onOpenProfile }) {
+export default function Sidebar({ activeTab, setActiveTab, onNavigateToLogin, onOpenProfile }) {
     const { user, isAuthenticated, logout, isCustodian, isAdmin } = useAuth();
     const { theme, isDark, toggleTheme } = useTheme();
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const handleLoginClick = onNavigateToLogin || onOpenAuthModal;
+    const handleLoginClick = onNavigateToLogin;
 
     const handleNavClick = (tab) => {
         setActiveTab(tab);

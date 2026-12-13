@@ -190,7 +190,6 @@ function MainLayout({ onNavigateToLogin }) {
                             isActive={activeTab === 'catalog'}
                             onSelectSpecs={(item) => setSpecsItem(item)}
                             onOpenReserve={handleOpenReserve}
-                            onOpenAuthModal={onNavigateToLogin}
                         />
                     </div>
 

@@ -58,7 +58,7 @@ class ItemController extends Controller
         // Sort order
         $sortBy = $request->input('sort_by', 'created_at');
         $sortOrder = $request->input('sort_order', 'desc');
-        $allowedSorts = ['name', 'category', 'rental_rate_hr', 'created_at', 'item_code'];
+        $allowedSorts = ['name', 'category', 'rental_rate_flat', 'rental_rate_hr', 'created_at', 'item_code'];
 
         if (in_array($sortBy, $allowedSorts)) {
             $query->orderBy($sortBy, strtolower($sortOrder) === 'asc' ? 'asc' : 'desc');

@@ -16,7 +16,7 @@ import {
     QrCode
 } from 'lucide-react';
 
-export default function MyRentalsView({ onRefreshTrigger, onNavigateToLogin, onOpenAuthModal, refreshKey, isActive = true }) {
+export default function MyRentalsView({ onRefreshTrigger, onNavigateToLogin, refreshKey, isActive = true }) {
     const { user, isAuthenticated } = useAuth();
     const { showToast, confirm } = useFeedback();
     const [myRentals, setMyRentals] = useState([]);
@@ -25,7 +25,7 @@ export default function MyRentalsView({ onRefreshTrigger, onNavigateToLogin, onO
     const [nowMs, setNowMs] = useState(() => Date.now());
     const [pickupPassData, setPickupPassData] = useState(null);
 
-    const handleLoginClick = onNavigateToLogin || onOpenAuthModal;
+    const handleLoginClick = onNavigateToLogin;
 
     useEffect(() => {
         const timer = setInterval(() => setNowMs(Date.now()), 15000);
