@@ -135,7 +135,7 @@ Students granted **Verified Peer Lender** privileges by a Custodian or Administr
 ### 6.1 Registering Personal Gear for Lending
 1. Navigate to **My Listings** in the left sidebar.
 2. Review your summary metrics: **Total Listed Gear**, **Active Loans**, **Unclaimed Earnings**, and **Settled Payouts**.
-3. Click **Register New Gear** and fill in the equipment name, category, flat borrowing fee (₱), tags, and technical specs.
+3. Click **+ List Equipment with Facility** and fill in the equipment name, category, flat borrowing fee (₱), tags, and technical specs.
 4. Newly submitted gear enters **`Pending Intake`** status. Bring the physical equipment to the **Campus Facility Desk** so a Custodian can inspect it and activate it in the public catalog.
 
 ![Peer Lender My Listings Portal](images/manual/06-peer-lender-my-listings.png)
@@ -164,7 +164,7 @@ Navigate to **Custodian Desk** in the left sidebar. The workspace is organized i
    - Inspect the equipment, record any **Condition Out** note, and click **Dispatch / Checkout**.
    - The item transitions to **Rented**, the loan becomes **Active**, and an automated checkout email is sent to the borrower (and Peer Lender, if P2P).
 2. **Active Loans (Return Check-In & Inspection):**
-   - Click **Check-In Return** when the borrower returns the item.
+   - Click **Process Check-In Return** when the borrower returns the item.
    - Record the **Condition In** inspection notes.
    - If the item is returned late, Equiply automatically calculates the **Overdue Fee (₱15.00 per overdue hour, rounded up)**.
    - If the item is damaged, enter a **Damage Fee (₱)**, set **Collateral Status** (`Released`, `Withheld — Damage`, or `Clearance Hold Flagged`), and optionally check **Flag for Maintenance**.
@@ -172,8 +172,8 @@ Navigate to **Custodian Desk** in the left sidebar. The workspace is organized i
 3. **P2P Intake Queue:**
    - Review student-submitted P2P items awaiting physical drop-off (`Pending Intake`).
    - After inspecting the physical item at the desk, click **Verify & Activate Intake** to publish it as **Available** in the catalog.
-4. **Maintenance Queue:**
-   - View items flagged as **Maintenance** along with their reported damage notes.
+4. **Maintenance & Repair Queue:**
+   - Open the **Maintenance & Repair** tab to view items flagged as **Maintenance** along with their reported damage notes.
    - Once repaired or cleared, click **Resolve Maintenance**, enter repair/resolution notes, and restore the item to **Available**.
 5. **Peer Lender Payout Settlement:**
    - For completed P2P rentals with unclaimed earnings, click **Settle Payout** once cash is disbursed to the student lender to move the ledger entry to **Settled**.
